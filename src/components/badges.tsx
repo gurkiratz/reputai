@@ -6,7 +6,7 @@ import { Text } from "@astryxdesign/core/Text";
 import { StatusDot } from "@astryxdesign/core/StatusDot";
 import { Badge } from "@astryxdesign/core/Badge";
 import { Icon } from "@astryxdesign/core/Icon";
-import { Star, StarOff } from "lucide-react";
+import { Star } from "lucide-react";
 
 const STATUS_META: Record<
   ReviewStatus,
@@ -54,11 +54,11 @@ export function SentimentBadge({ sentiment }: { sentiment: Sentiment | null }) {
 
 const ESCALATION_META: Record<
   Exclude<EscalationLevel, "NORMAL">,
-  { variant: "warning" | "error" | "purple"; label: string }
+  { variant: "yellow" | "red" | "purple"; label: string }
 > = {
-  MANAGER: { variant: "warning", label: "Needs manager" },
-  LEGAL: { variant: "error", label: "Legal risk" },
-  PRIVACY_RISK: { variant: "error", label: "Privacy risk" },
+  MANAGER: { variant: "yellow", label: "Needs manager" },
+  LEGAL: { variant: "red", label: "Legal risk" },
+  PRIVACY_RISK: { variant: "red", label: "Privacy risk" },
   POSSIBLE_FAKE: { variant: "purple", label: "Possible fake" },
 };
 
@@ -74,13 +74,14 @@ export function TopicBadge({ topic }: { topic: string }) {
 
 export function Stars({ rating }: { rating: number }) {
   return (
-    <HStack gap={0.5} align="center" as="span">
+    <HStack gap={0.5} align="center" as="span" aria-label={`${rating} out of 5 stars`} role="img">
       {Array.from({ length: 5 }, (_, i) => (
         <Icon
           key={i}
-          icon={i < rating ? Star : StarOff}
-          color={i < rating ? "accent" : "disabled"}
+          icon={Star}
+          color={i < rating ? "inherit" : "disabled"}
           size="xsm"
+          className={i < rating ? "fill-current text-rating" : undefined}
         />
       ))}
     </HStack>
@@ -89,7 +90,7 @@ export function Stars({ rating }: { rating: number }) {
 
 /** Priority badge from the deterministic priority score (T22). */
 export function PriorityBadge({ score }: { score: number }) {
-  if (score >= 80) return <Badge variant="error" label="High priority" />;
-  if (score >= 40) return <Badge variant="warning" label="Medium priority" />;
+  if (score >= 80) return <Badge variant="red" label="High priority" />;
+  if (score >= 40) return <Badge variant="orange" label="Medium priority" />;
   return null;
 }

@@ -4,11 +4,27 @@
 @import "tailwindcss/preflight.css" layer(base);
 @import "@astryxdesign/core/reset.css";
 @import "@astryxdesign/core/astryx.css";
-@import "@astryxdesign/theme-neutral/theme.css";
+@import "../theme/reputai.css";
 @import "@astryxdesign/core/tailwind-theme.css";
 @import "tailwindcss/utilities.css" layer(utilities);
+
+/* Brand display face (Candal) — used only for the wordmark and landing headlines. */
+@theme inline {
+  --font-display: var(--font-candal), var(--font-family-heading);
+}
+
+/* Review-star amber — the one colour people already read as "rating". */
+@theme {
+  --color-rating: #f5a524;
+}
 
 html,
 body {
   height: 100%;
+}
+
+body {
+  background-color: var(--color-background-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }

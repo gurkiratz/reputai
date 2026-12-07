@@ -29,7 +29,7 @@ export default async function AlertsPage() {
         <VStack gap={0.5}>
           <Heading level={1}>Alerts</Heading>
           <Text type="supporting" size="sm">
-            Reviews that passed their reply due time. The SLA check runs every hour and also emails the managers.
+            Reviews that passed their reply due time. The SLA check runs every 15 minutes and also emails the managers.
           </Text>
         </VStack>
         <HStack gap={2}>

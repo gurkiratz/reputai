@@ -7,6 +7,7 @@ import { Heading, Text } from "@astryxdesign/core/Text";
 import { List, ListItem } from "@astryxdesign/core/List";
 import { EmptyState } from "@astryxdesign/core/EmptyState";
 import { Badge } from "@astryxdesign/core/Badge";
+import { NameAvatar } from "@/components/NameAvatar";
 import { StatusBadge, SentimentBadge, EscalationBadge, PriorityBadge, Stars } from "@/components/badges";
 import { Button } from "@astryxdesign/core/Button";
 import { timeAgo, slaLabel } from "@/lib/format";
@@ -81,46 +82,48 @@ export default async function DashboardPage({
           description="Try syncing reviews, or clear the filters above."
         />
       ) : (
-        <List hasDividers density="balanced">
+        <List hasDividers density="spacious">
           {reviews.map((review) => {
             const sla = slaLabel(review.slaDueAt);
+            const isOpen = review.status !== "POSTED";
+            const hasFlags = (isOpen && review.priorityScore >= 40) || review.escalationLevel !== "NORMAL";
             return (
               <ListItem
                 key={review.id}
                 href={`/reviews/${review.id}`}
                 label={review.authorName}
+                startContent={<NameAvatar name={review.authorName} size={40} />}
                 description={
-                  <VStack gap={1}>
+                  <VStack gap={1.5}>
                     <HStack gap={2} align="center" wrap="wrap">
                       <Stars rating={review.rating} />
                       <Text type="supporting" size="xsm">
                         {review.location.name} · {timeAgo(review.reviewedAt)}
                       </Text>
                     </HStack>
-                    <Text type="body" size="sm" maxLines={2}>
+                    <Text type="body" size="sm" color="secondary" maxLines={2}>
                       {review.text}
                     </Text>
+                    {hasFlags && (
+                      <HStack gap={1.5} wrap="wrap">
+                        {isOpen && <PriorityBadge score={review.priorityScore} />}
+                        <EscalationBadge level={review.escalationLevel} />
+                      </HStack>
+                    )}
                   </VStack>
                 }
                 endContent={
-                  <VStack gap={1.5} hAlign="end">
-                    <HStack gap={1.5}>
-                      <StatusBadge status={review.status} />
-                      <SentimentBadge sentiment={review.sentiment} />
-                    </HStack>
-                    <HStack gap={1.5}>
-                      {review.status !== "POSTED" && <PriorityBadge score={review.priorityScore} />}
-                      <EscalationBadge level={review.escalationLevel} />
-                    </HStack>
-                    {sla && review.status !== "POSTED" && (
-                      sla.overdue ? (
-                        <Badge variant="error" label={sla.label} />
+                  <VStack gap={1} hAlign="end">
+                    <StatusBadge status={review.status} />
+                    <SentimentBadge sentiment={review.sentiment} />
+                    {sla && isOpen &&
+                      (sla.overdue ? (
+                        <Badge variant="red" label={sla.label} />
                       ) : (
                         <Text type="supporting" size="xsm">
                           {sla.label}
                         </Text>
-                      )
-                    )}
+                      ))}
                   </VStack>
                 }
               />

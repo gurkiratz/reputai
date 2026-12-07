@@ -15,6 +15,7 @@ import {
   TopicBadge,
   Stars,
 } from "@/components/badges";
+import { NameAvatar } from "@/components/NameAvatar";
 import { BackLink } from "@/components/BackLink";
 import { timeAgo, slaLabel } from "@/lib/format";
 import { DraftPanel } from "./DraftPanel";
@@ -56,17 +57,20 @@ export default async function ReviewDetailPage({
 
       <VStack gap={4} hAlign="stretch">
         <HStack justify="between" align="start" wrap="wrap" gap={3}>
-          <VStack gap={1}>
-            <HStack gap={2} align="center" wrap="wrap">
-              <Stars rating={review.rating} />
-              <Text type="body" weight="semibold">
-                {review.authorName}
+          <HStack gap={3} align="center">
+            <NameAvatar name={review.authorName} size={48} />
+            <VStack gap={1}>
+              <HStack gap={2} align="center" wrap="wrap">
+                <Text type="body" weight="semibold">
+                  {review.authorName}
+                </Text>
+                <Stars rating={review.rating} />
+              </HStack>
+              <Text type="supporting" size="sm">
+                {review.location.name} · {timeAgo(review.reviewedAt)}
               </Text>
-            </HStack>
-            <Text type="supporting" size="sm">
-              {review.location.name} · {timeAgo(review.reviewedAt)}
-            </Text>
-          </VStack>
+            </VStack>
+          </HStack>
           <HStack gap={1.5} align="center">
             <StatusBadge status={review.status} />
             <SentimentBadge sentiment={review.sentiment} />
@@ -89,7 +93,7 @@ export default async function ReviewDetailPage({
             {sla &&
               review.status !== "POSTED" &&
               (sla.overdue ? (
-                <Badge variant="error" label={sla.label} />
+                <Badge variant="red" label={sla.label} />
               ) : (
                 <Text type="supporting" size="xsm">
                   {sla.label}

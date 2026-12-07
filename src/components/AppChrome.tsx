@@ -7,6 +7,8 @@ import { TopNav, TopNavHeading } from "@astryxdesign/core/TopNav";
 import { NavIcon } from "@astryxdesign/core/NavIcon";
 import { SideNav, SideNavItem, SideNavSection } from "@astryxdesign/core/SideNav";
 import { HStack } from "@astryxdesign/core/HStack";
+import { VStack } from "@astryxdesign/core/VStack";
+import { NameAvatar } from "@/components/NameAvatar";
 import { Text } from "@astryxdesign/core/Text";
 import { Button } from "@astryxdesign/core/Button";
 import { Icon } from "@astryxdesign/core/Icon";
@@ -50,14 +52,24 @@ export function AppChrome({
           heading={
             <TopNavHeading
               heading="ReputAI"
+              headingHref="/dashboard"
+              className="**:font-display"
               logo={<NavIcon icon={<Icon icon={Stethoscope} size="sm" />} />}
             />
           }
           endContent={
             <HStack gap={3} align="center">
-              <Text type="supporting" size="sm">
-                {userName} · {userRole}
-              </Text>
+              <HStack gap={2} align="center">
+                <NameAvatar name={userName} size={32} />
+                <VStack gap={0}>
+                  <Text type="body" size="sm" weight="semibold">
+                    {userName}
+                  </Text>
+                  <Text type="supporting" size="xsm">
+                    {userRole === "MANAGER" ? "Manager" : "Agent"}
+                  </Text>
+                </VStack>
+              </HStack>
               <form action={signOutAction}>
                 <Button type="submit" label="Sign out" variant="ghost" size="sm" />
               </form>

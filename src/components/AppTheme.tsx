@@ -1,8 +1,12 @@
 "use client";
 
 import { Theme } from "@astryxdesign/core";
-import { neutralTheme } from "@astryxdesign/theme-neutral/built";
+import { reputaiTheme } from "@/theme/reputai";
 
 export function AppTheme({ children }: { children: React.ReactNode }) {
-  return <Theme theme={neutralTheme}>{children}</Theme>;
+  return (
+    <Theme theme={reputaiTheme} mode="light">
+      {children}
+    </Theme>
+  );
 }
